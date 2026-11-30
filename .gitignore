@@ -1,6 +1,6 @@
 *.exe
 *.zip
-Ballance/
+Ballance*/
 BMLPlus*/
 Redist/
 Resources/
