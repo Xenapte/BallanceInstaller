@@ -5,6 +5,7 @@
 Outfile "BallanceWithRockoonInstaller.exe"
 Name "$(TITLE_Ballance)"
 Unicode true
+ManifestDPIAware true
 BrandingText "$(TITLE_Installer)"
 
 SetCompress auto
