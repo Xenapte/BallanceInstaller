@@ -143,12 +143,32 @@ SectionGroup /e "$(TITLE_Shortcut)" SecShortcut
 
 SectionGroupEnd
 
+Var WasRockoonSelected
+Var SavedShortcutRockoon
+
 Function .onInit
   !insertmacro MUI_LANGDLL_DISPLAY
+  StrCpy $WasRockoonSelected 1
+  StrCpy $SavedShortcutRockoon 1
 FunctionEnd
 
 Function .onSelChange
-  ${IfNot} ${SectionIsSelected} ${SecRockoon}
+  ${If} ${SectionIsSelected} ${SecRockoon}
+    ${If} $WasRockoonSelected == 0
+      ${If} $SavedShortcutRockoon == 1
+        !insertmacro SelectSection ${SecShortcutRockoon}
+      ${EndIf}
+      StrCpy $WasRockoonSelected 1
+    ${EndIf}
+  ${Else}
+    ${If} $WasRockoonSelected == 1
+      ${If} ${SectionIsSelected} ${SecShortcutRockoon}
+        StrCpy $SavedShortcutRockoon 1
+      ${Else}
+        StrCpy $SavedShortcutRockoon 0
+      ${EndIf}
+      StrCpy $WasRockoonSelected 0
+    ${EndIf}
     !insertmacro UnselectSection ${SecShortcutRockoon}
   ${EndIf}
 FunctionEnd
