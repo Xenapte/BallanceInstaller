@@ -95,7 +95,7 @@ Section "$(TITLE_Rockoon)" SecRockoon
   SetDetailsPrint both
   SetOutPath $InstDir
   DetailPrint "Extracting Rockoon launcher..."
-  File "RockoonLite.exe"
+  File "RockoonPortable.exe"
 
 SectionEnd
 
@@ -127,9 +127,9 @@ SectionGroup /e "$(TITLE_Shortcut)" SecShortcut
 
   Section "$(TITLE_ShortcutRockoon)" SecShortcutRockoon
 
-    ${If} ${FileExists} "$InstDir\RockoonLite.exe"
+    ${If} ${FileExists} "$InstDir\RockoonPortable.exe"
       SetOutPath "$InstDir"
-      CreateShortCut "$Desktop\$(SHORTCUT_Rockoon).lnk" "$InstDir\RockoonLite.exe"
+      CreateShortCut "$Desktop\$(SHORTCUT_Rockoon).lnk" "$InstDir\RockoonPortable.exe"
     ${EndIf}
 
   SectionEnd
@@ -175,15 +175,15 @@ Function .onSelChange
 FunctionEnd
 
 Function finishPageShow
-  ${IfNot} ${FileExists} "$InstDir\RockoonLite.exe"
+  ${IfNot} ${FileExists} "$InstDir\RockoonPortable.exe"
     ${NSD_SetText} $mui.FinishPage.Run "$(TEXT_FinishRunDirect)"
   ${EndIf}
 FunctionEnd
 
 Function runBallance
-  ${If} ${FileExists} "$InstDir\RockoonLite.exe"
+  ${If} ${FileExists} "$InstDir\RockoonPortable.exe"
     SetOutPath "$InstDir"
-    Exec "$InstDir\RockoonLite.exe"
+    Exec "$InstDir\RockoonPortable.exe"
   ${Else}
     SetOutPath "$InstDir\Bin"
     Exec "$InstDir\Bin\Player.exe"
@@ -202,8 +202,8 @@ LangString TITLE_Ballance ${LANG_SIMPCHINESE} "Ballance (平衡球)"
 LangString TITLE_Installer ${LANG_ENGLISH} "Ballance/Rockoon Modern Repack with NSIS ${NSIS_VERSION} - ${COMPILATION_TIMESTAMP}"
 LangString TITLE_Installer ${LANG_SIMPCHINESE} "Ballance/Rockoon 现代整合包 with NSIS ${NSIS_VERSION} - ${COMPILATION_TIMESTAMP}"
 
-LangString TEXT_Welcome ${LANG_ENGLISH} "Setup will guide you through the installation of Ballance.$\r$\n$\r$\nThis installer also includes the Lite version of Rockoon (a launcher for Ballance), which is selected for installation by default. You can change this on the Components page.$\r$\n$\r$\nClick Next to continue."
-LangString TEXT_Welcome ${LANG_SIMPCHINESE} "此程序将引导你完成 Ballance 的安装。$\r$\n$\r$\n本安装包还将默认安装 Rockoon 精简版（Ballance 启动器），你可以在组件页面中按需调整。$\r$\n$\r$\n单击“下一步”继续。"
+LangString TEXT_Welcome ${LANG_ENGLISH} "Setup will guide you through the installation of Ballance.$\r$\n$\r$\nThis installer also installs Rockoon (a launcher for Ballance) by default. You can change this on the Components page.$\r$\n$\r$\nClick Next to continue."
+LangString TEXT_Welcome ${LANG_SIMPCHINESE} "此程序将引导你完成 Ballance 的安装。$\r$\n$\r$\n本安装包默认还将安装 Rockoon（Ballance 启动器），你可以在组件页面中按需调整。$\r$\n$\r$\n单击“下一步”继续。"
 
 LangString TEXT_FinishRun ${LANG_ENGLISH} "Run Rockoon Launcher"
 LangString TEXT_FinishRun ${LANG_SIMPCHINESE} "运行 Rockoon 启动器"
@@ -244,8 +244,8 @@ LangString DESC_SecBML ${LANG_SIMPCHINESE} "Ballance Mod 加载器 (Plus)，使�
 LangString DESC_SecBMLExtra ${LANG_ENGLISH} "More optional mods for Ballance Mod Loader Plus."
 LangString DESC_SecBMLExtra ${LANG_SIMPCHINESE} "适用于 Ballance Mod Loader Plus 的更多非必要 Mod。"
 
-LangString DESC_SecRockoon ${LANG_ENGLISH} "Lite version of Rockoon. Rockoon is a launcher for Ballance that makes it easier to configure and launch the game. Installed in the Ballance root directory (optional)."
-LangString DESC_SecRockoon ${LANG_SIMPCHINESE} "Rockoon 的精简版。Rockoon 是 Ballance 的启动器，用于更方便地配置与启动游戏。将安装至 Ballance 根目录下。"
+LangString DESC_SecRockoon ${LANG_ENGLISH} "Rockoon is a launcher for Ballance that makes it easier to configure and launch the game. Installed in the Ballance root directory."
+LangString DESC_SecRockoon ${LANG_SIMPCHINESE} "Rockoon 是 Ballance 的启动器，用于更方便地配置与启动游戏。将安装至 Ballance 根目录下。"
 
 LangString DESC_SecVCRedist ${LANG_ENGLISH} "Visual C++ Redistributable 2015-2019. Runtime library required for running the game."
 LangString DESC_SecVCRedist ${LANG_SIMPCHINESE} "Visual C++ Redistributable 2015-2019。游戏所依赖的运行库。"

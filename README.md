@@ -5,7 +5,7 @@ Installer for the (modern repacked, with [BMLPlus](https://github.com/doyaGu/Bal
 Two NSIS scripts are provided:
 
 - `Ballance.nsi`: Standard installer (`BallanceInstaller.exe`).
-- `BallanceWithRockoon.nsi`: Variant (`BallanceWithRockoonInstaller.exe`) that additionally bundles the Lite version of **Rockoon** (`RockoonLite.exe`), a launcher for *Ballance*, into the game root directory as an optional component and creates desktop shortcuts for both the Rockoon launcher and launching *Ballance* directly.
+- `BallanceWithRockoon.nsi`: Variant (`BallanceWithRockoonInstaller.exe`) that additionally bundles **Rockoon** (`RockoonPortable.exe`), a launcher for *Ballance*, into the game root directory as an optional component and creates desktop shortcuts for both the Rockoon launcher and launching *Ballance* directly.
 
 ## Usage
 
@@ -26,7 +26,7 @@ This installer uses the [NSIS (Nullsoft Scriptable Install System)](https://nsis
   * Extra BMLPlus maps and mods should be placed in `BMLPlus_Extra`.
 - Place and extract the installer icon (same as the game icon) from `Ballance/Bin/Player.exe` to `Resources/Ballance.ico`.
 - Place the [32-bit (x86) version](https://aka.ms/vs/17/release/vc_redist.x86.exe) of [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist) in `Redist`, and name it `VC_redist.x86.exe`.
-- *(For `BallanceWithRockoon.nsi` only)* Place the Rockoon launcher executable `RockoonLite.exe` in the repository root.
+- *(For `BallanceWithRockoon.nsi` only)* Place the *portable* version of [Rockoon launcher](https://github.com/Ghomist/Rockoon) executable `RockoonPortable.exe` in the repository root.
 
 #### Things to note
 
@@ -42,7 +42,7 @@ This is what your repository would look like if you did the above correctly:
 BallanceInstaller
 ├─ Ballance.nsi
 ├─ BallanceWithRockoon.nsi
-├─ RockoonLite.exe        # Only required for BallanceWithRockoon.nsi
+├─ RockoonPortable.exe    # Only required for BallanceWithRockoon.nsi
 ├─ Ballance
 │  ├─ 3D Entities
 │  ├─ Bin
